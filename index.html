@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Majo 🌸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{--noche:#140a28;--noche2:#4a2368;--durazno:#ffc78a;--crema:#fff4f0}
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    background:radial-gradient(130% 90% at 50% 105%,#7a3a86 0%,var(--noche2) 28%,var(--noche) 75%);
+    color:var(--crema);font-family:"Caveat",cursive;overflow:hidden;touch-action:manipulation;
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  }
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;
+    padding:11vh 24px 0;text-align:center;pointer-events:none}
+  h1{margin:0;font-weight:700;font-size:clamp(3.4rem,14vw,7rem);line-height:1;
+    text-shadow:0 0 18px rgba(255,143,177,.7),0 0 48px rgba(255,143,177,.4);
+    opacity:0;transform:scale(.94);transition:opacity 2.6s ease 3s,transform 2.6s ease 3s}
+  p{margin:.6em 0 0;font-weight:500;font-size:clamp(1.4rem,5vw,2.1rem);max-width:19em;color:var(--durazno);
+    text-shadow:0 0 14px rgba(20,10,40,.8);opacity:0;transition:opacity 2.6s ease 4s}
+  h1.frase{font-size:clamp(2.2rem,9vw,4rem);max-width:12em}
+  #amor{position:fixed;left:0;right:0;top:47%;z-index:1;display:flex;flex-direction:column;align-items:center;
+    gap:.1em;pointer-events:none;opacity:0;transition:opacity 2.6s ease 4.4s}
+  #amor span{font-weight:700;font-size:clamp(2.6rem,11vw,5rem);line-height:1;
+    text-shadow:0 0 18px rgba(255,143,177,.8),0 0 40px rgba(20,10,40,.9)}
+  #amor img{width:clamp(70px,22vw,120px);height:auto;
+    filter:drop-shadow(0 0 14px rgba(255,105,160,.8));animation:late 1.4s ease-in-out infinite;transform-origin:50% 60%}
+  @keyframes late{0%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1)}45%{transform:scale(1.1)}60%{transform:scale(1)}}
+  body.listo #amor{opacity:1}
+  body.listo h1{opacity:1;transform:none}
+  body.listo p{opacity:1}
+  body.cerrado h1,body.cerrado p{transition-delay:.4s}
+  @media (prefers-reduced-motion:reduce){h1,p,#amor{transition:none}#amor img{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="g" aria-hidden="true"></canvas>
+<main><h1 id="titulo"></h1><p id="sub"></p></main>
+<div id="amor" hidden><img src="corazon.png" alt="Dos corazones rosados"><span>Te amo, Majo</span></div>
+
+<script>
+(function(){
+  // Para probar antes del 22: agrega ?dia=22 al link (o ?dia=1 para ver el modo cerrado).
+  var q = new URLSearchParams(location.search).get('dia');
+  var hoy = new Date();
+  var dia = q ? parseInt(q, 10) : hoy.getDate();
+  var abierto = (dia === 22);
+  var titulo = document.getElementById('titulo'), sub = document.getElementById('sub');
+
+  if (abierto) {
+    titulo.textContent = 'Solo lo puedes ver el 22 de cada mes';
+    titulo.className = 'frase';
+    document.getElementById('amor').hidden = false;
+  } else {
+    var m = hoy.getMonth() + (hoy.getDate() > 22 ? 1 : 0);
+    var meta = new Date(hoy.getFullYear(), m, 22);
+    var base = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+    var faltan = Math.round((meta - base) / 864e5);
+    titulo.textContent = 'Todavía no es 22';
+    sub.textContent = 'Solo lo puedes ver el 22 de cada mes. ' + (faltan === 1 ? 'Falta 1 día.' : 'Faltan ' + faltan + ' días.');
+    document.body.classList.add('cerrado');
+  }
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var c = document.getElementById('g'), x = c.getContext('2d');
+  var W, H, flores = [], caidos = [], pasto = [], estrellas = [], luciernagas = [];
+  var T0 = performance.now();
+  var PAL = [['#ff8fb1','#ffd0de'],['#ffc78a','#ffe6c4'],['#c9a7ff','#e6d8ff'],['#ff6f91','#ffb3c6'],['#fff1f5','#ffd9e3'],['#ff9ec7','#ffe0ee']];
+  var TAU = Math.PI * 2;
+
+  function clamp(v){ return Math.max(0, Math.min(1, v)); }
+  function suave(v){ return v * v * (3 - 2 * v); }
+  function rnd(a, b){ return a + Math.random() * (b - a); }
+  function el(cx, cy, rx, ry, rot){ x.beginPath(); x.ellipse(cx, cy, Math.max(rx, .01), Math.max(ry, .01), rot || 0, 0, TAU); x.fill(); }
+
+  function nuevaFlor(px, z, h, ini){
+    var p = PAL[Math.floor(Math.random() * PAL.length)];
+    return { x: px, z: z, h: h, r: rnd(22, 40) * (.5 + .5 * z), c: p[0], l: p[1],
+      tipo: Math.floor(Math.random() * 3), pet: Math.round(rnd(8, 13)), ini: ini,
+      fase: rnd(0, TAU), giro: rnd(-1, 1), tx: px, ty: H, flor: 0 };
+  }
+
+  function crear(){
+    flores = []; pasto = []; estrellas = []; luciernagas = [];
+    var n = abierto ? Math.max(18, Math.min(48, Math.round(W / 24))) : 1;
+    for (var i = 0; i < n; i++) {
+      var z = abierto ? rnd(.4, 1) : 1;
+      var h = abierto ? rnd(.12, .5) * H * (.6 + .4 * z) : .13 * H;
+      flores.push(nuevaFlor(abierto ? (i + rnd(.1, .9)) / n * W : W / 2, z, h, T0 + (abierto ? rnd(0, 3400) : 0)));
+    }
+    flores.sort(function(a, b){ return a.z - b.z; });
+    for (var k = 0; k < W / 5; k++) pasto.push({ x: rnd(-10, W + 10), h: rnd(16, abierto ? 70 : 38), f: rnd(0, TAU), z: rnd(0, 1), ini: T0 + rnd(0, 2500) });
+    for (var s = 0; s < 80; s++) estrellas.push({ x: rnd(0, W), y: rnd(0, H * .65), r: rnd(.4, 1.5), f: rnd(0, TAU) });
+    for (var l = 0; l < 26; l++) luciernagas.push({ x: rnd(0, W), y: rnd(H * .3, H), f: rnd(0, TAU), v: rnd(.2, .6) });
+  }
+
+  function size(){
+    var d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    c.width = W * d; c.height = H * d;
+    x.setTransform(d, 0, 0, d, 0, 0);
+    crear();
+  }
+
+  function cabeza(f, r, t){
+    x.globalAlpha = .5 + .5 * f.z;
+    if (f.tipo === 0) {            // margarita
+      x.fillStyle = f.c;
+      for (var i = 0; i < f.pet; i++) { x.save(); x.rotate(i / f.pet * TAU + t * f.giro / 9000); el(0, -r * .6, r * .16, r * .6); x.restore(); }
+      x.fillStyle = f.l; x.globalAlpha *= .55;
+      for (var j = 0; j < f.pet; j++) { x.save(); x.rotate((j + .5) / f.pet * TAU); el(0, -r * .38, r * .11, r * .38); x.restore(); }
+      x.globalAlpha = .5 + .5 * f.z;
+    } else if (f.tipo === 1) {     // rosa de capas
+      for (var a = 0; a < 3; a++) {
+        x.fillStyle = a % 2 ? f.l : f.c;
+        var rr = r * (1 - a * .28), n = 6 - a;
+        for (var b = 0; b < n; b++) { x.save(); x.rotate(b / n * TAU + a * .6 + t * f.giro / 12000); el(0, -rr * .5, rr * .36, rr * .5); x.restore(); }
+      }
+    } else {                       // tulipán
+      x.fillStyle = f.c; el(0, -r * .5, r * .3, r * .62);
+      x.fillStyle = f.l; x.save(); x.rotate(-.5); el(-r * .05, -r * .46, r * .24, r * .56); x.restore();
+      x.save(); x.rotate(.5); el(r * .05, -r * .46, r * .24, r * .56); x.restore();
+      x.fillStyle = f.c; el(0, -r * .5, r * .2, r * .5);
+    }
+    if (f.tipo !== 2) {
+      x.globalAlpha = 1; x.fillStyle = '#ffd96b'; x.beginPath(); x.arc(0, 0, r * .2, 0, TAU); x.fill();
+      x.fillStyle = '#e8a93a'; x.beginPath(); x.arc(0, 0, r * .09, 0, TAU); x.fill();
+    }
+    x.globalAlpha = 1;
+  }
+
+  function dibujar(now){
+    var t = reduce ? 0 : now;
+    x.clearRect(0, 0, W, H);
+
+    // estrellas y luna
+    for (var i = 0; i < estrellas.length; i++) {
+      var e = estrellas[i];
+      x.fillStyle = '#fff'; x.globalAlpha = .35 + .5 * Math.abs(Math.sin(t / 900 + e.f));
+      x.beginPath(); x.arc(e.x, e.y, e.r, 0, TAU); x.fill();
+    }
+    var lg = x.createRadialGradient(W * .82, H * .14, 4, W * .82, H * .14, 90);
+    lg.addColorStop(0, 'rgba(255,240,220,.9)'); lg.addColorStop(.25, 'rgba(255,225,200,.25)'); lg.addColorStop(1, 'rgba(255,225,200,0)');
+    x.globalAlpha = 1; x.fillStyle = lg; x.fillRect(W * .82 - 90, H * .14 - 90, 180, 180);
+
+    // flores (de atrás hacia adelante)
+    flores.forEach(function(f){
+      var s = reduce ? 99 : (now - f.ini) / 1000;
+      if (s < 0) { f.flor = 0; return; }
+      var g = suave(clamp(s / 2.4));
+      var fl = abierto ? suave(clamp((s - 1.7) / 1.5)) : 0;
+      var sh = f.h * g, sw = Math.sin(t / 1300 + f.fase) * 10 * g * f.z;
+      var tx = f.x + sw, ty = H - sh;
+      var sombra = Math.round(110 + 70 * f.z);
+      x.globalAlpha = 1;
+      x.strokeStyle = 'rgb(40,' + sombra + ',90)'; x.lineWidth = 1.5 + 2 * f.z; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(f.x, H); x.quadraticCurveTo(f.x - sw * .6, H - sh * .55, tx, ty); x.stroke();
+      x.fillStyle = 'rgb(60,' + (sombra + 30) + ',110)';
+      x.save(); x.translate(f.x + sw * .12, H - sh * .38); x.rotate(-.7); el(13 * g * f.z, 0, 14 * g * f.z, 5 * g * f.z); x.restore();
+      x.save(); x.translate(f.x + sw * .2, H - sh * .6); x.rotate(.8); el(-12 * g * f.z, 0, 13 * g * f.z, 4.5 * g * f.z); x.restore();
+
+      x.save(); x.translate(tx, ty); x.rotate(sw * .012);
+      if (!abierto) { x.fillStyle = '#ff8fb1'; el(0, -6 * g, 7 * g, 12 * g); }
+      else if (fl > 0) {
+        var halo = x.createRadialGradient(0, 0, 0, 0, 0, f.r * 1.7 * fl);
+        halo.addColorStop(0, 'rgba(255,160,200,.28)'); halo.addColorStop(1, 'rgba(255,160,200,0)');
+        x.fillStyle = halo; x.fillRect(-f.r * 2, -f.r * 2, f.r * 4, f.r * 4);
+        cabeza(f, f.r * fl, t);
+      }
+      x.restore();
+      f.tx = tx; f.ty = ty; f.flor = fl;
+    });
+
+    // pasto al frente
+    x.lineCap = 'round';
+    for (var k = 0; k < pasto.length; k++) {
+      var p = pasto[k], gg = suave(clamp(((reduce ? 1e9 : now - p.ini) / 1000) / 2));
+      var hh = p.h * gg, ss = Math.sin(t / 1100 + p.f) * 7 * gg;
+      x.strokeStyle = 'rgb(' + (30 + 20 * p.z | 0) + ',' + (90 + 70 * p.z | 0) + ',' + (80 + 20 * p.z | 0) + ')';
+      x.lineWidth = 2 + p.z * 1.5;
+      x.beginPath(); x.moveTo(p.x, H); x.quadraticCurveTo(p.x + ss * .4, H - hh * .6, p.x + ss, H - hh); x.stroke();
+    }
+
+    // luciérnagas
+    if (!reduce) for (var m = 0; m < luciernagas.length; m++) {
+      var u = luciernagas[m];
+      u.x += Math.sin(t / 1700 + u.f) * .5; u.y -= u.v * .3;
+      if (u.y < H * .2) { u.y = H; u.x = rnd(0, W); }
+      var a = .35 + .65 * Math.abs(Math.sin(t / 700 + u.f));
+      x.fillStyle = 'rgba(255,236,160,' + (a * .18) + ')'; x.beginPath(); x.arc(u.x, u.y, 9, 0, TAU); x.fill();
+      x.fillStyle = 'rgba(255,246,200,' + a + ')'; x.beginPath(); x.arc(u.x, u.y, 1.8, 0, TAU); x.fill();
+    }
+
+    // pétalos que caen
+    if (abierto && !reduce && caidos.length < 70 && Math.random() < .22) {
+      var fl2 = flores[Math.floor(Math.random() * flores.length)];
+      if (fl2.flor > .95) lanzar(fl2.tx, fl2.ty, fl2.c, 1);
+    }
+    caidos = caidos.filter(function(q){
+      q.x += q.vx + Math.sin(q.y / 38 + q.a) * .5; q.y += q.vy; q.vy = Math.min(q.vy + .004, 1.2); q.a += q.va;
+      x.save(); x.translate(q.x, q.y); x.rotate(q.a); x.fillStyle = q.col; x.globalAlpha = .85;
+      el(0, 0, q.z, q.z * .5); x.restore();
+      return q.y < H + 20;
+    });
+    x.globalAlpha = 1;
+    if (!reduce) requestAnimationFrame(dibujar);
+  }
+
+  function lanzar(px, py, col, n){
+    for (var i = 0; i < n; i++) caidos.push({ x: px, y: py, vx: rnd(-1.2, 1.2), vy: rnd(-1.4, .6), a: rnd(0, TAU), va: rnd(-.06, .06), z: rnd(5, 10), col: col });
+  }
+
+  // Tocar la pantalla: nace una flor nueva y salen pétalos
+  addEventListener('pointerdown', function(ev){
+    if (!abierto) return;
+    var f = nuevaFlor(ev.clientX, 1, Math.max(60, H - ev.clientY), performance.now());
+    flores.push(f); flores.sort(function(a, b){ return a.z - b.z; });
+    if (flores.length > 90) flores.shift();
+    lanzar(ev.clientX, ev.clientY, f.c, 14);
+  });
+
+  addEventListener('resize', function(){ size(); if (reduce) dibujar(0); });
+  size();
+  requestAnimationFrame(dibujar);
+  setTimeout(function(){ document.body.classList.add('listo'); }, 50);
+})();
+</script>
+</body>
+</html>
