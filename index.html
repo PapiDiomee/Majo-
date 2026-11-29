@@ -6,509 +6,85 @@
 <title>Para Majo 🐧✨</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg-deep: #060310;
-    --bg-mid: #130b29;
-    --bg-glow: #291447;
-    --rosa: #ff7aa8;
-    --rosa-suave: #ffc2d9;
-    --lavanda: #c7a4ff;
-    --crema: #fff6fa;
-    --glass: rgba(18, 10, 38, 0.52);
-    --glass-border: rgba(255, 182, 213, 0.22);
-  }
-
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { height: 100%; margin: 0; background-color: #060310; }
-
+  html, body { height: 100%; margin: 0; background: #070412; }
   body {
-    background: radial-gradient(120% 85% at 50% 100%, var(--bg-glow) 0%, var(--bg-mid) 42%, var(--bg-deep) 90%);
-    color: var(--crema);
+    background: radial-gradient(120% 85% at 50% 100%, #291447 0%, #130b29 45%, #070412 92%);
+    color: #fff6fa;
     font-family: "Quicksand", sans-serif;
     overflow: hidden;
     touch-action: manipulation;
     user-select: none;
   }
-
-  canvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-  }
-
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; }
   .btn-deseo {
-    position: fixed;
-    top: max(14px, env(safe-area-inset-top));
-    right: 14px;
-    z-index: 10;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: var(--rosa-suave);
-    font-family: "Quicksand", sans-serif;
-    font-weight: 600;
-    font-size: 0.8rem;
-    padding: 7px 13px;
-    border-radius: 999px;
-    cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-    transition: transform 0.2s ease, background 0.3s ease;
+    position: fixed; top: 14px; right: 14px; z-index: 10;
+    background: rgba(20, 11, 42, 0.65); border: 1px solid rgba(255, 182, 213, 0.25);
+    backdrop-filter: blur(8px); color: #ffc2d9;
+    font-family: inherit; font-weight: 600; font-size: 0.78rem;
+    padding: 7px 13px; border-radius: 999px; cursor: pointer;
   }
-  .btn-deseo:hover { background: rgba(255, 122, 168, 0.18); }
   .btn-deseo:active { transform: scale(0.94); }
-
   main {
-    position: relative;
-    z-index: 2;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-start;
-    padding: max(6.5vh, 48px) 22px 0;
-    text-align: center;
-    pointer-events: none;
+    position: relative; z-index: 2; height: 100%;
+    display: flex; flex-direction: column; align-items: center;
+    padding: 6vh 20px 0; text-align: center; pointer-events: none;
   }
-
   h1 {
-    margin: 0;
-    font-family: "Caveat", cursive;
-    font-weight: 700;
-    font-size: clamp(2.1rem, 7vw, 3.6rem);
-    line-height: 1.05;
-    color: var(--crema);
-    text-shadow: 0 0 18px rgba(255, 122, 168, 0.6), 0 4px 14px rgba(0, 0, 0, 0.8);
-    animation: aparecer 1.4s ease forwards;
+    margin: 0; font-family: "Caveat", cursive; font-weight: 700;
+    font-size: clamp(2.1rem, 7vw, 3.5rem); line-height: 1.05;
+    text-shadow: 0 0 18px rgba(255, 122, 168, 0.6), 0 4px 12px #000;
   }
-
   .contador-box {
     margin-top: 12px;
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-radius: 16px;
-    padding: 10px 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    animation: aparecer 1.6s ease 0.2s both;
+    background: rgba(18, 10, 38, 0.55); border: 1px solid rgba(255, 182, 213, 0.22);
+    backdrop-filter: blur(10px); border-radius: 16px; padding: 10px 18px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
   }
-
   .contador-label {
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--lavanda);
-    font-weight: 600;
-    margin-bottom: 4px;
+    font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #c7a4ff; font-weight: 600; margin-bottom: 4px;
   }
-
-  .tiempo-linea {
-    font-size: clamp(0.98rem, 3.4vw, 1.22rem);
-    font-weight: 600;
-    color: var(--crema);
-    letter-spacing: 0.02em;
-  }
-
-  .tiempo-linea span {
-    color: var(--rosa-suave);
-    font-weight: 700;
-  }
-
+  .tiempo-linea { font-size: clamp(0.95rem, 3.3vw, 1.18rem); font-weight: 600; }
+  .tiempo-linea span { color: #ff9ec3; font-weight: 700; }
   .reloj-vivo {
-    margin-top: 2px;
-    font-size: clamp(0.85rem, 2.8vw, 1rem);
-    font-weight: 500;
-    color: rgba(255, 246, 250, 0.85);
-    font-variant-numeric: tabular-nums;
+    margin-top: 2px; font-size: clamp(0.84rem, 2.7vw, 0.98rem);
+    color: rgba(255, 246, 250, 0.85); font-variant-numeric: tabular-nums;
   }
-
-  .fecha-inicio {
-    margin-top: 4px;
-    font-size: 0.7rem;
-    color: rgba(255, 194, 217, 0.65);
-  }
-
+  .fecha-inicio { margin-top: 4px; font-size: 0.68rem; color: rgba(255, 194, 217, 0.65); }
   .dedicatoria {
-    margin-top: clamp(14px, 2.8vh, 24px);
-    max-width: 420px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    animation: aparecer 1.8s ease 0.4s both;
+    margin-top: 16px; max-width: 410px;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
   }
-
   .dedicatoria p {
-    margin: 0;
-    font-family: "Caveat", cursive;
-    font-size: clamp(1.25rem, 4.1vw, 1.75rem);
-    line-height: 1.22;
-    color: #ffe8f2;
-    text-shadow: 0 0 14px rgba(255, 122, 168, 0.45), 0 2px 10px rgba(0, 0, 0, 0.9);
+    margin: 0; font-family: "Caveat", cursive;
+    font-size: clamp(1.22rem, 4vw, 1.68rem); line-height: 1.2; color: #ffe8f2;
+    text-shadow: 0 0 14px rgba(255, 122, 168, 0.45), 0 2px 10px #000;
   }
-
-  .corazon-wrap {
-    margin-top: 4px;
-    filter: drop-shadow(0 0 12px rgba(255, 90, 150, 0.6));
-    animation: flotarSuave 3.8s ease-in-out infinite;
-    transform-origin: center;
-  }
-
   .corazones-img {
-    width: clamp(46px, 12vw, 66px);
-    height: auto;
-    display: block;
+    width: clamp(44px, 11vw, 62px); height: auto; margin-top: 2px;
+    filter: drop-shadow(0 0 10px rgba(255, 90, 150, 0.65));
+    animation: flotarSuave 4s ease-in-out infinite;
   }
-
   .pista-toque {
-    position: fixed;
-    bottom: max(10px, env(safe-area-inset-bottom));
-    left: 0;
-    right: 0;
-    text-align: center;
-    font-size: 0.74rem;
-    color: rgba(255, 246, 250, 0.5);
-    z-index: 2;
-    pointer-events: none;
-    letter-spacing: 0.03em;
+    position: fixed; bottom: 10px; left: 0; right: 0; text-align: center;
+    font-size: 0.72rem; color: rgba(255, 246, 250, 0.48); z-index: 2; pointer-events: none;
   }
-
-  @keyframes aparecer {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
   @keyframes flotarSuave {
-    0%, 100% { transform: translateY(0px) scale(1); }
-    50% { transform: translateY(-5px) scale(1.06); }
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.05); }
   }
 </style>
 </head>
 <body>
 
-<canvas id="escena" aria-hidden="true"></canvas>
-
+<canvas id="escena"></canvas>
 <button class="btn-deseo" id="btnDeseo" type="button">✨ Deseo 11:11</button>
 
 <main>
   <h1>Solo lo puedes ver el 22 de cada mes</h1>
 
-  <section class="contador-box" aria-label="Tiempo juntos">
-    <div class="contador-label">Han pasado desde que nos conocimos</div>
-    <div class="tiempo-linea" id="fechaTexto">
-      <span>0</span> años • <span>0</span> meses • <span>0</span> días
-    </div>
-    <div class="reloj-vivo" id="horaTexto">00 h : 00 m : 00 s</div>
-    <div class="fecha-inicio">22 de septiembre de 2024 • 11:11 a. m.</div>
-  </section>
-
-  <div class="dedicatoria">
-    <p>“Sin importar la distancia, te quiero de aquí hasta el fin del universo en pasitos de pingüinito”</p>
-    <div class="corazon-wrap">
-      <img class="corazones-img" src="corazon.png" alt="Dos corazones rosados"
-           onerror="this.outerHTML='<svg class=\'corazones-img\' viewBox=\'0 0 120 110\' xmlns=\'http://www.w3.org/2000/svg\'><path d=\'M42 98 C12 76 4 54 14 36 C22 22 39 24 46 37 C53 24 70 22 78 36 C88 54 80 76 42 98 Z\' fill=\'#f44d8a\'/><path d=\'M23 42 C26 32 36 31 40 37 C34 40 28 45 23 42 Z\' fill=\'#ff8cb6\' opacity=\'.7\'/><path d=\'M92 52 C74 39 69 26 75 15 C80 7 90 8 94 16 C98 8 108 7 113 15 C119 26 114 39 92 52 Z\' fill=\'#f44d8a\'/><path d=\'M81 19 C83 13 89 12 91 16 C87 18 84 21 81 19 Z\' fill=\'#ff8cb6\' opacity=\'.7\'/></svg>'">
-    </div>
-  </div>
-</main>
-
-<div class="pista-toque">Toca la pantalla para plantar flores o toca a los pingüinitos 🐧</div>
-
-<script>
-(function() {
-  /* =========================================================
-     1. CONTADOR LIMPIO DESDE EL 22 DE SEPTIEMBRE DE 2024 11:11
-     ========================================================= */
-  var inicio = new Date(2024, 8, 22, 11, 11, 0);
-  var elFecha = document.getElementById('fechaTexto');
-  var elHora = document.getElementById('horaTexto');
-
-  function pad(n) { return n < 10 ? '0' + n : '' + n; }
-
-  function actualizarContador() {
-    var ahora = new Date();
-    if (ahora < inicio) return;
-
-    var anios = ahora.getFullYear() - inicio.getFullYear();
-    var meses = ahora.getMonth() - inicio.getMonth();
-    var dias = ahora.getDate() - inicio.getDate();
-    var horas = ahora.getHours() - inicio.getHours();
-    var minutos = ahora.getMinutes() - inicio.getMinutes();
-    var segundos = ahora.getSeconds() - inicio.getSeconds();
-
-    if (segundos < 0) { segundos += 60; minutos--; }
-    if (minutos < 0) { minutos += 60; horas--; }
-    if (horas < 0) { horas += 24; dias--; }
-    if (dias < 0) {
-      var ultimoDiaMesAnterior = new Date(ahora.getFullYear(), ahora.getMonth(), 0).getDate();
-      dias += ultimoDiaMesAnterior;
-      meses--;
-    }
-    if (meses < 0) { meses += 12; anios--; }
-
-    var txtAnios = anios === 1 ? 'año' : 'años';
-    var txtMeses = meses === 1 ? 'mes' : 'meses';
-    var txtDias = dias === 1 ? 'día' : 'días';
-
-    if (elFecha) {
-      elFecha.innerHTML = '<span>' + anios + '</span> ' + txtAnios + ' • ' +
-                          '<span>' + meses + '</span> ' + txtMeses + ' • ' +
-                          '<span>' + dias + '</span> ' + txtDias;
-    }
-    if (elHora) {
-      elHora.textContent = pad(horas) + ' h : ' + pad(minutos) + ' m : ' + pad(segundos) + ' s';
-    }
-  }
-
-  actualizarContador();
-  setInterval(actualizarContador, 1000);
-
-  /* =========================================================
-     2. ESCENA ANIMADA: JARDÍN BAJITO, PINGÜINOS Y MARIPOSAS
-     ========================================================= */
-  var canvas = document.getElementById('escena');
-  if (!canvas) return;
-  var ctx = canvas.getContext('2d');
-  var W = innerWidth, H = innerHeight;
-  var TAU = Math.PI * 2;
-  var T0 = performance.now();
-
-  var flores = [], pasto = [], estrellas = [], fugaces = [], luciernagas = [], particulas = [], mariposas = [], pinguinos = [];
-
-  var PALETA = [
-    ['#ff7aa8', '#ffc8dd'],
-    ['#c7a4ff', '#e8dbff'],
-    ['#ff9ebb', '#ffe5ec'],
-    ['#ffb703', '#ffe8a3'],
-    ['#a2d2ff', '#dff0ff']
-  ];
-
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function clamp(v) { return Math.max(0, Math.min(1, v)); }
-  function suave(v) { return v * v * (3 - 2 * v); }
-
-  function elipse(cx, cy, rx, ry, rot) {
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, Math.max(rx, 0.01), Math.max(ry, 0.01), rot || 0, 0, TAU);
-    ctx.fill();
-  }
-
-  function crearFlor(px, z, h, ini) {
-    var p = PALETA[Math.floor(Math.random() * PALETA.length)];
-    return {
-      x: px, z: z, h: h,
-      r: rnd(15, 27) * (0.55 + 0.45 * z),
-      c1: p[0], c2: p[1],
-      tipo: Math.floor(Math.random() * 3),
-      petalos: Math.round(rnd(8, 12)),
-      ini: ini,
-      fase: rnd(0, TAU),
-      giro: rnd(-1, 1)
-    };
-  }
-
-  function inicializarEscena() {
-    flores = []; pasto = []; estrellas = []; luciernagas = []; mariposas = []; pinguinos = [];
-
-    var cantFlores = Math.max(16, Math.min(36, Math.round(W / 28)));
-    for (var i = 0; i < cantFlores; i++) {
-      var z = rnd(0.45, 1);
-      var h = rnd(0.055, 0.19) * H * (0.6 + 0.4 * z);
-      flores.push(crearFlor((i + rnd(0.1, 0.9)) / cantFlores * W, z, h, T0 + rnd(0, 2400)));
-    }
-    flores.sort(function(a, b) { return a.z - b.z; });
-
-    for (var k = 0; k < W / 5; k++) {
-      pasto.push({ x: rnd(-10, W + 10), h: rnd(12, 42), f: rnd(0, TAU), z: rnd(0, 1), ini: T0 + rnd(0, 1800) });
-    }
-
-    for (var s = 0; s < 105; s++) {
-      estrellas.push({ x: rnd(0, W), y: rnd(0, H * 0.72), r: rnd(0.4, 1.6), f: rnd(0, TAU) });
-    }
-
-    for (var l = 0; l < 22; l++) {
-      luciernagas.push({ x: rnd(0, W), y: rnd(H * 0.45, H), f: rnd(0, TAU), v: rnd(0.2, 0.5) });
-    }
-
-    for (var m = 0; m < 4; m++) {
-      mariposas.push({
-        x: rnd(W * 0.1, W * 0.9),
-        y: rnd(H * 0.55, H * 0.85),
-        vx: rnd(-0.55, 0.55) || 0.35,
-        vy: rnd(-0.25, 0.25),
-        fase: rnd(0, TAU),
-        color: m % 2 === 0 ? '#ffc2d9' : '#c7a4ff'
-      });
-    }
-
-    pinguinos = [
-      { x: W * 0.38, dir: 1, paso: 0, salto: 0, vySalto: 0, escala: 0.92, bufanda: '#ff7aa8' },
-      { x: W * 0.62, dir: -1, paso: Math.PI, salto: 0, vySalto: 0, escala: 0.85, bufanda: '#c7a4ff' }
-    ];
-  }
-
-  function resize() {
-    var dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth;
-    H = innerHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    inicializarEscena();
-  }
-
-  function dibujarCabezaFlor(f, r, t) {
-    ctx.globalAlpha = 0.55 + 0.45 * f.z;
-    if (f.tipo === 0) {
-      ctx.fillStyle = f.c1;
-      for (var i = 0; i < f.petalos; i++) {
-        ctx.save();
-        ctx.rotate(i / f.petalos * TAU + t * f.giro / 9000);
-        elipse(0, -r * 0.58, r * 0.16, r * 0.58);
-        ctx.restore();
-      }
-    } else if (f.tipo === 1) {
-      for (var a = 0; a < 3; a++) {
-        ctx.fillStyle = a % 2 ? f.c2 : f.c1;
-        var rr = r * (1 - a * 0.28), n = 6 - a;
-        for (var b = 0; b < n; b++) {
-          ctx.save();
-          ctx.rotate(b / n * TAU + a * 0.6 + t * f.giro / 11000);
-          elipse(0, -rr * 0.48, rr * 0.34, rr * 0.48);
-          ctx.restore();
-        }
-      }
-    } else {
-      ctx.fillStyle = f.c1; elipse(0, -r * 0.48, r * 0.28, r * 0.58);
-      ctx.fillStyle = f.c2;
-      ctx.save(); ctx.rotate(-0.45); elipse(-r * 0.05, -r * 0.44, r * 0.22, r * 0.52); ctx.restore();
-      ctx.save(); ctx.rotate(0.45); elipse(r * 0.05, -r * 0.44, r * 0.22, r * 0.52); ctx.restore();
-    }
-    if (f.tipo !== 2) {
-      ctx.globalAlpha = 1;
-      ctx.fillStyle = '#ffd166';
-      ctx.beginPath(); ctx.arc(0, 0, r * 0.19, 0, TAU); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function dibujarPinguino(p) {
-    var balanceo = Math.sin(p.paso) * 0.11;
-    var rebote = Math.abs(Math.sin(p.paso)) * 3;
-    var baseY = H - 15 - rebote - p.salto;
-
-    ctx.save();
-    ctx.translate(p.x, baseY);
-    ctx.scale(p.escala, p.escala);
-    ctx.rotate(balanceo);
-
-    ctx.fillStyle = '#ff9f1c';
-    var pieIzq = Math.sin(p.paso) * 3.5;
-    var pieDer = -Math.sin(p.paso) * 3.5;
-    elipse(-8, 12 + pieIzq * 0.3, 6, 3.5, -0.2);
-    elipse(8, 12 + pieDer * 0.3, 6, 3.5, 0.2);
-
-    ctx.fillStyle = '#1b1d36';
-    elipse(0, -4, 17, 21, 0);
-
-    ctx.save();
-    ctx.translate(-16, -4);
-    ctx.rotate(0.35 + Math.sin(p.paso) * 0.22);
-    elipse(0, 4, 4.5, 11, 0);
-    ctx.restore();
-
-    ctx.save();
-    ctx.translate(16, -4);
-    ctx.rotate(-0.35 - Math.sin(p.paso) * 0.22);
-    elipse(0, 4, 4.5, 11, 0);
-    ctx.restore();
-
-    ctx.fillStyle = '#fff8fb';
-    elipse(0, -1, 11.5, 15.5, 0);
-
-    ctx.fillStyle = '#1b1d36';
-    ctx.beginPath(); ctx.arc(0, -24, 13, 0, TAU); ctx.fill();
-
-    ctx.fillStyle = p.bufanda;
-    elipse(0, -13, 13, 3.8, 0);
-    elipse(7, -9, 3.2, 7, 0.25);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.beginPath(); ctx.arc(-4.5, -25, 2.5, 0, TAU); ctx.fill();
-    ctx.beginPath(); ctx.arc(4.5, -25, 2.5, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#090a14';
-    ctx.beginPath(); ctx.arc(-4.2, -25, 1.3, 0, TAU); ctx.fill();
-    ctx.beginPath(); ctx.arc(4.8, -25, 1.3, 0, TAU); ctx.fill();
-
-    ctx.fillStyle = 'rgba(255, 122, 168, 0.55)';
-    elipse(-7.5, -21.5, 2.8, 1.7, 0);
-    elipse(7.5, -21.5, 2.8, 1.7, 0);
-
-    ctx.fillStyle = '#ff9f1c';
-    ctx.beginPath();
-    ctx.moveTo(-3.5, -22);
-    ctx.lineTo(3.5, -22);
-    ctx.lineTo(0, -18.5);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.restore();
-  }
-
-  function dibujarCorazon(cx, cy, size, color, alpha) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(size, size);
-    ctx.globalAlpha = alpha;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(0, 3);
-    ctx.bezierCurveTo(0, 0, -5, 0, -5, 3);
-    ctx.bezierCurveTo(-5, 6, 0, 8.5, 0, 10);
-    ctx.bezierCurveTo(0, 8.5, 5, 6, 5, 3);
-    ctx.bezierCurveTo(5, 0, 0, 0, 0, 3);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function soltarParticulas(px, py, color, cantidad, tipo) {
-    for (var i = 0; i < cantidad; i++) {
-      particulas.push({
-        x: px, y: py,
-        vx: rnd(-1.3, 1.3),
-        vy: tipo === 'corazon' ? rnd(-2.0, -0.6) : rnd(-1.4, 0.5),
-        rot: rnd(0, TAU),
-        vrot: rnd(-0.05, 0.05),
-        tam: tipo === 'corazon' ? rnd(0.85, 1.35) : rnd(4, 7.5),
-        color: color,
-        vida: 1,
-        tipo: tipo || 'petalo'
-      });
-    }
-  }
-
-  function loop(now) {
-    ctx.clearRect(0, 0, W, H);
-
-    for (var i = 0; i < estrellas.length; i++) {
-      var e = estrellas[i];
-      ctx.fillStyle = '#fff';
-      ctx.globalAlpha = 0.25 + 0.65 * Math.abs(Math.sin(now / 1000 + e.f));
-      ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, TAU); ctx.fill();
-    }
-
-    var lunaX = W * 0.15, lunaY = H * 0.13;
-    var gradLuna = ctx.createRadialGradient(lunaX, lunaY, 4, lunaX, lunaY, 80);
-    gradLuna.addColorStop(0, 'rgba(255, 244, 232, 0.9)');
-    gradLuna.addColorStop(0.25, 'rgba(255, 210, 230, 0.2)');
-    gradLuna.addColorStop(1, 'rgba(255, 210, 230, 0)');
-    ctx.globalAlpha = 1;
-    ctx.fillStyle = gradLuna;
-    ctx.fillRect(lunaX - 80, lunaY - 80, 160, 160);
-
-    if (Math.random() < 0.005 && fugaces.length < 2) {
-      fugaces.push({ x: rnd(W * 0.2, W), y: rnd(0, H * 0.3), vx: rnd(-6.5, -4), vy: rnd
+  <section class="contador-box">
+    <div class="contador-label
