@@ -706,4 +706,35 @@
       var altura = Math.max(55, Math.min(H * 0.42, H - ev.clientY));
       var nueva = crearFlor(ev.clientX, 1, altura, performance.now());
       flores.push(nueva);
-      flores.sort(function(a, b) { return a.z -
+      flores.sort(function(a, b) { return a.z - b.z; });
+      if (flores.length > 75) flores.shift();
+
+      soltarParticulas(ev.clientX, ev.clientY, nueva.c1, 10, 'petalo');
+      soltarParticulas(ev.clientX, ev.clientY - 10, '#ff7aa8', 3, 'corazon');
+    }
+  });
+
+  document.getElementById('btnDeseo').addEventListener('click', function() {
+    for (var i = 0; i < 6; i++) {
+      fugaces.push({
+        x: rnd(W * 0.3, W * 1.1),
+        y: rnd(-20, H * 0.3),
+        vx: rnd(-8, -5),
+        vy: rnd(3, 5),
+        vida: 1
+      });
+    }
+    for (var c = 0; c < 14; c++) {
+      soltarParticulas(rnd(W * 0.2, W * 0.8), rnd(H * 0.25, H * 0.6), c % 2 ? '#ff7aa8' : '#ffc2d9', 1, 'corazon');
+    }
+    pinguinos.forEach(function(ping) { ping.vySalto = 7; });
+  });
+
+  window.addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(loop);
+  setTimeout(function() { document.body.classList.add('listo'); }, 60);
+})();
+</script>
+</body>
+</html>
