@@ -20,15 +20,8 @@
     --glass-border: rgba(255, 182, 213, 0.22);
   }
 
-  *, *::before, *::after {
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  html, body {
-    height: 100%;
-    margin: 0;
-  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
 
   body {
     background: radial-gradient(120% 85% at 50% 100%, var(--bg-glow) 0%, var(--bg-mid) 42%, var(--bg-deep) 90%);
@@ -47,6 +40,7 @@
     z-index: 0;
   }
 
+  /* Botón interactivo superior */
   .btn-deseo {
     position: fixed;
     top: max(16px, env(safe-area-inset-top));
@@ -72,6 +66,7 @@
   }
   .btn-deseo:active { transform: scale(0.93); }
 
+  /* Contenedor principal */
   main {
     position: relative;
     z-index: 2;
@@ -98,6 +93,7 @@
     transition: opacity 1.6s ease 0.4s, transform 1.6s ease 0.4s;
   }
 
+  /* Tarjeta del contador */
   .contador-box {
     margin-top: 14px;
     background: var(--glass);
@@ -159,6 +155,7 @@
     color: rgba(255, 194, 217, 0.75);
   }
 
+  /* Mensaje central y corazones */
   .dedicatoria {
     margin-top: clamp(16px, 3.5vh, 30px);
     max-width: 520px;
@@ -255,7 +252,10 @@
 
 <script>
 (function() {
-  var inicio = new Date(2024, 8, 22, 11, 11, 0);
+  /* =========================================================
+     1. CONTADOR EXACTO DESDE EL 22 DE SEPTIEMBRE DE 2024 11:11
+     ========================================================= */
+  var inicio = new Date(2024, 8, 22, 11, 11, 0); // Mes 8 = Septiembre (0-indexado)
 
   var elAnios = document.getElementById('anios');
   var elMeses = document.getElementById('meses');
@@ -293,9 +293,8 @@
     elHoras.textContent = pad(horas);
     elMinutos.textContent = pad(minutos);
 
-    var segStr = pad(segundos);
-    if (elSegundos.textContent !== segStr) {
-      elSegundos.textContent = segStr;
+    if (elSegundos.textContent !== pad(segundos)) {
+      elSegundos.textContent = pad(segundos);
       elSegundos.classList.remove('tick');
       void elSegundos.offsetWidth;
       elSegundos.classList.add('tick');
@@ -309,9 +308,12 @@
   actualizarContador();
   setInterval(actualizarContador, 1000);
 
+  /* =========================================================
+     2. ESCENA ANIMADA: JARDÍN NOCTURNO, PINGÜINOS Y MARIPOSAS
+     ========================================================= */
   var canvas = document.getElementById('escena');
   var ctx = canvas.getContext('2d');
-  var W = 0, H = 0;
+  var W, H;
   var TAU = Math.PI * 2;
   var T0 = performance.now();
 
@@ -336,11 +338,11 @@
   }
 
   function crearFlor(px, z, h, ini) {
-    var col = PALETA[Math.floor(Math.random() * PALETA.length)];
+    var p = PALETA[Math.floor(Math.random() * PALETA.length)];
     return {
       x: px, z: z, h: h,
       r: rnd(18, 34) * (0.55 + 0.45 * z),
-      c1: col[0], c2: col[1],
+      c1: p[0], c2: p[1],
       tipo: Math.floor(Math.random() * 3),
       petalos: Math.round(rnd(8, 12)),
       ini: ini,
@@ -361,8 +363,7 @@
     }
     flores.sort(function(a, b) { return a.z - b.z; });
 
-    var cantPasto = Math.max(20, Math.floor(W / 5));
-    for (var k = 0; k < cantPasto; k++) {
+    for (var k = 0; k < W / 5; k++) {
       pasto.push({ x: rnd(-10, W + 10), h: rnd(14, 52), f: rnd(0, TAU), z: rnd(0, 1), ini: T0 + rnd(0, 1800) });
     }
 
@@ -374,6 +375,7 @@
       luciernagas.push({ x: rnd(0, W), y: rnd(H * 0.35, H), f: rnd(0, TAU), v: rnd(0.2, 0.55) });
     }
 
+    // Mariposas luminosas
     for (var m = 0; m < 4; m++) {
       mariposas.push({
         x: rnd(W * 0.1, W * 0.9),
@@ -385,6 +387,7 @@
       });
     }
 
+    // Parejita de pingüinitos enamorados abajo
     pinguinos = [
       { x: W * 0.38, dir: 1, paso: 0, salto: 0, vySalto: 0, escala: 0.95, bufanda: '#ff7aa8' },
       { x: W * 0.62, dir: -1, paso: Math.PI, salto: 0, vySalto: 0, escala: 0.88, bufanda: '#c7a4ff' }
@@ -392,15 +395,16 @@
   }
 
   function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth || document.documentElement.clientWidth || 800;
-    H = window.innerHeight || document.documentElement.clientHeight || 600;
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
+    var dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth;
+    H = innerHeight;
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     inicializarEscena();
   }
 
+  /* Dibujo de flores */
   function dibujarCabezaFlor(f, r, t) {
     ctx.globalAlpha = 0.55 + 0.45 * f.z;
     if (f.tipo === 0) {
@@ -436,47 +440,55 @@
     ctx.globalAlpha = 1;
   }
 
-  function dibujarPinguino(ping) {
-    var balanceo = Math.sin(ping.paso) * 0.12;
-    var rebote = Math.abs(Math.sin(ping.paso)) * 3.5;
-    var baseY = H - 16 - rebote - ping.salto;
+  /* Dibujo de pingüinito tierno */
+  function dibujarPinguino(p, t) {
+    var balanceo = Math.sin(p.paso) * 0.12;
+    var rebote = Math.abs(Math.sin(p.paso)) * 3.5;
+    var baseY = H - 16 - rebote - p.salto;
 
     ctx.save();
-    ctx.translate(ping.x, baseY);
-    ctx.scale(ping.escala, ping.escala);
+    ctx.translate(p.x, baseY);
+    ctx.scale(p.escala, p.escala);
     ctx.rotate(balanceo);
 
+    // Patitas naranjas
     ctx.fillStyle = '#ff9f1c';
-    var pieIzq = Math.sin(ping.paso) * 4;
-    var pieDer = -Math.sin(ping.paso) * 4;
+    var pieIzq = Math.sin(p.paso) * 4;
+    var pieDer = -Math.sin(p.paso) * 4;
     elipse(-8, 12 + pieIzq * 0.3, 6, 3.5, -0.2);
     elipse(8, 12 + pieDer * 0.3, 6, 3.5, 0.2);
 
+    // Cuerpo negro azulado
     ctx.fillStyle = '#1b1d36';
     elipse(0, -4, 17, 21, 0);
 
+    // Aletitas
     ctx.save();
     ctx.translate(-16, -4);
-    ctx.rotate(0.35 + Math.sin(ping.paso) * 0.25);
+    ctx.rotate(0.35 + Math.sin(p.paso) * 0.25);
     elipse(0, 4, 4.5, 11, 0);
     ctx.restore();
 
     ctx.save();
     ctx.translate(16, -4);
-    ctx.rotate(-0.35 - Math.sin(ping.paso) * 0.25);
+    ctx.rotate(-0.35 - Math.sin(p.paso) * 0.25);
     elipse(0, 4, 4.5, 11, 0);
     ctx.restore();
 
+    // Pancita blanca
     ctx.fillStyle = '#fff8fb';
     elipse(0, -1, 11.5, 15.5, 0);
 
+    // Cabeza
     ctx.fillStyle = '#1b1d36';
     ctx.beginPath(); ctx.arc(0, -24, 13, 0, TAU); ctx.fill();
 
-    ctx.fillStyle = ping.bufanda;
+    // Bufandita de color
+    ctx.fillStyle = p.bufanda;
     elipse(0, -13, 13, 3.8, 0);
     elipse(7, -9, 3.2, 7, 0.25);
 
+    // Ojitos brillantes
     ctx.fillStyle = '#ffffff';
     ctx.beginPath(); ctx.arc(-4.5, -25, 2.5, 0, TAU); ctx.fill();
     ctx.beginPath(); ctx.arc(4.5, -25, 2.5, 0, TAU); ctx.fill();
@@ -484,10 +496,12 @@
     ctx.beginPath(); ctx.arc(-4.2, -25, 1.3, 0, TAU); ctx.fill();
     ctx.beginPath(); ctx.arc(4.8, -25, 1.3, 0, TAU); ctx.fill();
 
+    // Mejillas rosadas
     ctx.fillStyle = 'rgba(255, 122, 168, 0.55)';
     elipse(-7.5, -21.5, 2.8, 1.7, 0);
     elipse(7.5, -21.5, 2.8, 1.7, 0);
 
+    // Piquito
     ctx.fillStyle = '#ff9f1c';
     ctx.beginPath();
     ctx.moveTo(-3.5, -22);
@@ -499,6 +513,7 @@
     ctx.restore();
   }
 
+  /* Dibujo de mini corazón flotante */
   function dibujarCorazon(cx, cy, size, color, alpha) {
     ctx.save();
     ctx.translate(cx, cy);
@@ -534,6 +549,7 @@
   function loop(now) {
     ctx.clearRect(0, 0, W, H);
 
+    // 1. Estrellas titilando
     for (var i = 0; i < estrellas.length; i++) {
       var e = estrellas[i];
       ctx.fillStyle = '#fff';
@@ -541,6 +557,7 @@
       ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, TAU); ctx.fill();
     }
 
+    // Luna suave
     var lunaX = W * 0.16, lunaY = H * 0.14;
     var gradLuna = ctx.createRadialGradient(lunaX, lunaY, 4, lunaX, lunaY, 85);
     gradLuna.addColorStop(0, 'rgba(255, 244, 232, 0.92)');
@@ -550,6 +567,7 @@
     ctx.fillStyle = gradLuna;
     ctx.fillRect(lunaX - 85, lunaY - 85, 170, 170);
 
+    // 2. Estrellas fugaces ocasionales
     if (Math.random() < 0.006 && fugaces.length < 3) {
       fugaces.push({ x: rnd(W * 0.2, W), y: rnd(0, H * 0.35), vx: rnd(-7, -4), vy: rnd(2.5, 4.5), vida: 1 });
     }
@@ -564,10 +582,10 @@
       return fg.vida > 0;
     });
 
-    for (var fi = 0; fi < flores.length; fi++) {
-      var f = flores[fi];
+    // 3. Flores del jardín
+    flores.forEach(function(f) {
       var s = (now - f.ini) / 1000;
-      if (s < 0) continue;
+      if (s < 0) return;
       var g = suave(clamp(s / 2.1));
       var fl = suave(clamp((s - 1.3) / 1.4));
       var sh = f.h * g;
@@ -596,20 +614,22 @@
       }
       ctx.restore();
       f.tx = tx; f.ty = ty; f.flor = fl;
-    }
+    });
 
+    // 4. Pasto
     for (var k = 0; k < pasto.length; k++) {
-      var gr = pasto[k];
-      var gg = suave(clamp(((now - gr.ini) / 1000) / 1.8));
-      var hh = gr.h * gg, ss = Math.sin(now / 1100 + gr.f) * 6 * gg;
-      ctx.strokeStyle = 'rgb(' + (24 + 18 * gr.z | 0) + ',' + (78 + 65 * gr.z | 0) + ',' + (72 + 25 * gr.z | 0) + ')';
-      ctx.lineWidth = 1.8 + gr.z * 1.3;
+      var p = pasto[k];
+      var gg = suave(clamp(((now - p.ini) / 1000) / 1.8));
+      var hh = p.h * gg, ss = Math.sin(now / 1100 + p.f) * 6 * gg;
+      ctx.strokeStyle = 'rgb(' + (24 + 18 * p.z | 0) + ',' + (78 + 65 * p.z | 0) + ',' + (72 + 25 * p.z | 0) + ')';
+      ctx.lineWidth = 1.8 + p.z * 1.3;
       ctx.beginPath();
-      ctx.moveTo(gr.x, H);
-      ctx.quadraticCurveTo(gr.x + ss * 0.4, H - hh * 0.6, gr.x + ss, H - hh);
+      ctx.moveTo(p.x, H);
+      ctx.quadraticCurveTo(p.x + ss * 0.4, H - hh * 0.6, p.x + ss, H - hh);
       ctx.stroke();
     }
 
+    // 5. Luciérnagas
     for (var l = 0; l < luciernagas.length; l++) {
       var u = luciernagas[l];
       u.x += Math.sin(now / 1600 + u.f) * 0.45;
@@ -622,6 +642,7 @@
       ctx.beginPath(); ctx.arc(u.x, u.y, 1.6, 0, TAU); ctx.fill();
     }
 
+    // 6. Mariposas nocturnas
     for (var m = 0; m < mariposas.length; m++) {
       var b = mariposas[m];
       b.x += b.vx + Math.sin(now / 900 + b.fase) * 0.4;
@@ -641,16 +662,19 @@
       ctx.restore();
     }
 
+    // 7. Pingüinitos caminando y saludándose
     for (var pg = 0; pg < pinguinos.length; pg++) {
       var ping = pinguinos[pg];
       ping.x += ping.dir * 0.42;
       ping.paso += 0.085;
 
+      // Mantenerlos cerca del centro para que se encuentren y se den amor
       var minX = W * 0.22, maxX = W * 0.78;
       if (ping.x < minX) { ping.x = minX; ping.dir = 1; }
       if (ping.x > maxX) { ping.x = maxX; ping.dir = -1; }
 
-      if (pg === 0 && pinguinos.length > 1 && Math.abs(pinguinos[0].x - pinguinos[1].x) < 34 && Math.random() < 0.06) {
+      // Si los dos pingüinitos se cruzan cerca, sueltan un corazoncito
+      if (pg === 0 && Math.abs(pinguinos[0].x - pinguinos[1].x) < 34 && Math.random() < 0.06) {
         soltarParticulas((pinguinos[0].x + pinguinos[1].x) / 2, H - 52, '#ff7aa8', 1, 'corazon');
       }
 
@@ -660,9 +684,10 @@
         if (ping.salto <= 0) { ping.salto = 0; ping.vySalto = 0; }
       }
 
-      dibujarPinguino(ping);
+      dibujarPinguino(ping, now);
     }
 
+    // 8. Partículas (pétalos y corazones)
     particulas = particulas.filter(function(pt) {
       pt.x += pt.vx + Math.sin(pt.y / 30 + pt.rot) * 0.4;
       pt.y += pt.vy;
@@ -688,16 +713,19 @@
     requestAnimationFrame(loop);
   }
 
-  window.addEventListener('pointerdown', function(ev) {
+  /* =========================================================
+     3. INTERACTIVIDAD AL TOCAR PANTALLA O PINGÜINITOS
+     ========================================================= */
+  addEventListener('pointerdown', function(ev) {
     if (ev.target.closest('button')) return;
 
     var tocoPinguino = false;
     for (var i = 0; i < pinguinos.length; i++) {
-      var ping = pinguinos[i];
-      if (Math.hypot(ev.clientX - ping.x, ev.clientY - (H - 30)) < 45) {
-        ping.vySalto = 6.5;
-        ping.dir *= -1;
-        soltarParticulas(ping.x, H - 55, '#ff7aa8', 7, 'corazon');
+      var p = pinguinos[i];
+      if (Math.hypot(ev.clientX - p.x, ev.clientY - (H - 30)) < 45) {
+        p.vySalto = 6.5;
+        p.dir *= -1;
+        soltarParticulas(p.x, H - 55, '#ff7aa8', 7, 'corazon');
         tocoPinguino = true;
       }
     }
@@ -714,6 +742,7 @@
     }
   });
 
+  // Botón "Deseo 11:11"
   document.getElementById('btnDeseo').addEventListener('click', function() {
     for (var i = 0; i < 6; i++) {
       fugaces.push({
@@ -727,10 +756,10 @@
     for (var c = 0; c < 14; c++) {
       soltarParticulas(rnd(W * 0.2, W * 0.8), rnd(H * 0.25, H * 0.6), c % 2 ? '#ff7aa8' : '#ffc2d9', 1, 'corazon');
     }
-    pinguinos.forEach(function(ping) { ping.vySalto = 7; });
+    pinguinos.forEach(function(p) { p.vySalto = 7; });
   });
 
-  window.addEventListener('resize', resize);
+  addEventListener('resize', resize);
   resize();
   requestAnimationFrame(loop);
   setTimeout(function() { document.body.classList.add('listo'); }, 60);
