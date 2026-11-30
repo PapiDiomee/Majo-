@@ -108,19 +108,28 @@
   }
 
   .tiempo-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
   }
 
   .unidad {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 12px;
-    padding: 6px 10px;
-    min-width: 54px;
+    padding: 8px 6px;
     transition: transform 0.25s ease;
+  }
+
+  /* En pantallas medianas/grandes: los 6 cuadros en una sola fila */
+  @media (min-width: 560px) {
+    .tiempo-grid {
+      grid-template-columns: repeat(6, 1fr);
+      max-width: 480px;
+    }
   }
 
   .unidad .num {
