@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Para Majo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<canvas id="escena" aria-hidden="true"></canvas>
+
+<button class="btn-deseo" id="btnDeseo" type="button">Deseo 11:11</button>
+
+<main>
+  <h1>Puedes ver cositas el 22 de cada mes</h1>
+
+  <section class="contador-box" aria-label="Tiempo juntos">
+    <div class="contador-label">Han pasado:</div>
+    <div class="tiempo-grid">
+      <div class="unidad"><span class="num" id="anios">0</span><span class="txt" id="txtAnios">años</span></div>
+      <div class="unidad"><span class="num" id="meses">0</span><span class="txt" id="txtMeses">meses</span></div>
+      <div class="unidad"><span class="num" id="dias">0</span><span class="txt" id="txtDias">días</span></div>
+      <div class="unidad"><span class="num" id="horas">00</span><span class="txt">horas</span></div>
+      <div class="unidad"><span class="num" id="minutos">00</span><span class="txt">min</span></div>
+      <div class="unidad"><span class="num" id="segundos">00</span><span class="txt">seg</span></div>
+    </div>
+    <div class="fecha-inicio">Desde que nos conocimos ese 22/09/2024</div>
+  </section>
+
+  <div class="dedicatoria">
+    <p>“Sin importar la distancia, te quiero de aquí hasta el fin del universo en pasitos de pingüinito”</p>
+    <img class="corazones-img" src="corazon.png" alt="Dos corazones rosados">
+  </div>
+</main>
+
+<div class="pista-toque">Toca la pantalla para plantar flores o toca a los pingüinitos 🐧</div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+  :root {
+    --bg-deep: #060310;
+    --bg-mid: #130b29;
+    --bg-glow: #291447;
+    --rosa: #ff7aa8;
+    --rosa-suave: #ffc2d9;
+    --lavanda: #c7a4ff;
+    --crema: #fff6fa;
+    --glass: rgba(18, 10, 38, 0.52);
+    --glass-border: rgba(255, 182, 213, 0.22);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; margin: 0; }
+
+  body {
+    background: radial-gradient(120% 85% at 50% 100%, var(--bg-glow) 0%, var(--bg-mid) 42%, var(--bg-deep) 90%);
+    color: var(--crema);
+    font-family: "Quicksand", sans-serif;
+    overflow: hidden;
+    touch-action: manipulation;
+    user-select: none;
+  }
+
+  canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  /* Botón interactivo superior */
+  .btn-deseo {
+    position: fixed;
+    top: max(16px, env(safe-area-inset-top));
+    right: 16px;
+    z-index: 10;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--rosa-suave);
+    font-family: "Quicksand", sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn-deseo:hover {
+    background: rgba(255, 122, 168, 0.2);
+    box-shadow: 0 0 18px rgba(255, 122, 168, 0.4);
+  }
+  .btn-deseo:active { transform: scale(0.93); }
+
+  /* Contenedor principal */
+  main {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: max(6vh, 42px) 20px 0;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: "Caveat", cursive;
+    font-weight: 700;
+    font-size: clamp(2.3rem, 7.5vw, 4.1rem);
+    line-height: 1.05;
+    color: var(--crema);
+    text-shadow: 0 0 20px rgba(255, 122, 168, 0.65), 0 4px 16px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 1.6s ease 0.4s, transform 1.6s ease 0.4s;
+  }
+
+  /* Tarjeta del contador */
+  .contador-box {
+    margin-top: 14px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 12px 18px;
+    box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45), inset 0 0 20px rgba(255, 122, 168, 0.08);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 1.8s ease 0.9s, transform 1.8s ease 0.9s;
+  }
+
+  .contador-label {
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--lavanda);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .tiempo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .unidad {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 6px 10px;
+    min-width: 54px;
+    transition: transform 0.25s ease;
+  }
+
+  .unidad .num {
+    display: block;
+    font-size: clamp(1.15rem, 3.8vw, 1.55rem);
+    font-weight: 700;
+    color: var(--rosa-suave);
+    line-height: 1.1;
+    text-shadow: 0 0 12px rgba(255, 122, 168, 0.5);
+  }
+
+  .unidad .txt {
+    display: block;
+    font-size: 0.68rem;
+    color: rgba(255, 246, 250, 0.75);
+    margin-top: 2px;
+  }
+
+  .fecha-inicio {
+    margin-top: 7px;
+    font-size: 0.76rem;
+    color: rgba(255, 194, 217, 0.75);
+  }
+
+  /* Mensaje central y corazones */
+  .dedicatoria {
+    margin-top: clamp(16px, 3.5vh, 30px);
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 2s ease 1.5s, transform 2s ease 1.5s;
+  }
+
+  .dedicatoria p {
+    margin: 0;
+    font-family: "Caveat", cursive;
+    font-size: clamp(1.55rem, 5vw, 2.3rem);
+    line-height: 1.2;
+    color: #ffe8f2;
+    text-shadow: 0 0 16px rgba(255, 122, 168, 0.5), 0 2px 12px rgba(0, 0, 0, 0.9);
+  }
+
+  .corazones-img {
+    width: clamp(48px, 12vw, 76px);
+    height: auto;
+    filter: drop-shadow(0 0 16px rgba(255, 90, 150, 0.75));
+    animation: latido 1.6s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .pista-toque {
+    position: fixed;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.78rem;
+    color: rgba(255, 246, 250, 0.55);
+    z-index: 2;
+    pointer-events: none;
+    letter-spacing: 0.03em;
+  }
+
+  @keyframes latido {
+    0%, 100% { transform: scale(1) rotate(-2deg); }
+    20% { transform: scale(1.13) rotate(2deg); }
+    40% { transform: scale(1.02) rotate(-1deg); }
+    60% { transform: scale(1.09) rotate(1deg); }
+  }
+
+  @keyframes pulsoNum {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.14); color: #fff; }
+    100% { transform: scale(1); }
+  }
+  .tick { animation: pulsoNum 0.35s ease; }
+
+  body.listo h1,
+  body.listo .contador-box,
+  body.listo .dedicatoria {
+    opacity: 1;
+    transform: none;
+  }
